@@ -47,6 +47,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- WhatsApp closed every new connection with `405` because the socket announced
+  the WhatsApp Web version bundled in Baileys rc14, which WhatsApp has retired.
+  Each connect now reads the current version from `web.whatsapp.com/sw.js`
+  (`src/utils/waVersion.js`), caches it for one hour, and falls back to the
+  last fetched version, then the bundled one.
 - Node builtins are now imported with the `node:` prefix throughout, matching
   what the newer files already did.
 - `SEND_INTERVAL_MS`, `MAX_PENDING_SENDS`, and `LOG_LEVEL` silently fell back to
