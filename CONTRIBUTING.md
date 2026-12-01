@@ -27,7 +27,9 @@ any diff. Run `npm run check` before pushing so it never fires.
 
 **Never patch `node_modules`.** Baileys is pinned to a release candidate and has
 real gaps; work around them in `src/` and explain why in a comment. `CLAUDE.md`
-lists the ones already worked around.
+lists the ones already worked around. The one exception is the bundled WhatsApp
+Web version number, which `scripts/patch-baileys-version.mjs` rewrites on
+`npm install`; see `CLAUDE.md`.
 
 **Never answer a Baileys question from memory.** Read
 `node_modules/@whiskeysockets/baileys/lib/`, or query the `context7` MCP server
