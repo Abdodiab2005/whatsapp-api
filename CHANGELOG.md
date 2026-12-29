@@ -47,6 +47,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- Updated Baileys' transitive `ws` dependency from 8.21.3 to 8.23.4 to address
+  [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr).
+  The dependency refresh keeps `sharp` at 0.35.6 and `multer` at 2.5.0.
 - WhatsApp closed every new connection with `405` because the socket announced
   the WhatsApp Web version bundled in Baileys rc14, which WhatsApp has retired.
   Each connect now reads the current version from `web.whatsapp.com/sw.js`
