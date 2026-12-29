@@ -6,6 +6,8 @@ FROM node:24-alpine AS deps
 WORKDIR /app
 
 COPY package.json package-lock.json ./
+# The postinstall writes the live WhatsApp Web version into Baileys.
+COPY scripts/patch-baileys-version.mjs ./scripts/patch-baileys-version.mjs
 # Baileys' preinstall and protobufjs' postinstall must run, so scripts stay on.
 RUN npm ci --omit=dev && npm cache clean --force
 

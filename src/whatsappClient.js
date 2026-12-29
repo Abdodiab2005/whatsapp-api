@@ -9,6 +9,7 @@ const qrcode = require("qrcode-terminal");
 const AppError = require("./utils/AppError");
 const logger = require("./utils/logger");
 const { useSQLiteAuthState, closeSQLiteAuthState } = require("./utils/store");
+const { resolveWaVersion } = require("./utils/waVersion");
 
 const BASE_RECONNECT_DELAY_MS = 1000;
 const MAX_RECONNECT_DELAY_MS = 30_000;
@@ -46,8 +47,9 @@ function scheduleReconnect() {
   reconnectTimer.unref?.();
 }
 
-function buildSocketOptions(state) {
+function buildSocketOptions(state, version) {
   return {
+    version,
     auth: {
       creds: state.creds,
       keys: makeCacheableSignalKeyStore(state.keys, pino({ level: "silent" })),
@@ -61,7 +63,9 @@ function buildSocketOptions(state) {
 
 async function createSocket() {
   const { state, saveCreds } = await useSQLiteAuthState();
-  const currentSocket = makeWASocket(buildSocketOptions(state));
+  const version = await resolveWaVersion({ logger });
+  if (stopping) throw new AppError("WhatsApp client is shutting down.", 503);
+  const currentSocket = makeWASocket(buildSocketOptions(state, version));
 
   sock = currentSocket;
   connected = false;

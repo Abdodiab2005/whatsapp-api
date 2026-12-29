@@ -32,7 +32,13 @@ memory**. Two sources, in this order:
 
 Baileys ships as ESM with no `exports` map, so CommonJS deep requires work:
 `require("@whiskeysockets/baileys/lib/Socket/mex.js")`. **Never patch
-`node_modules`** — work around upstream gaps in `src/`.
+`node_modules`** — work around upstream gaps in `src/`. One exception, at the
+owner's request: the `postinstall` script `scripts/patch-baileys-version.mjs`
+rewrites the bundled WhatsApp Web version number (`lib/Defaults/index.js`,
+`lib/Utils/generics.js`) with the live one, because WhatsApp refuses a retired
+version with 405. It changes those two number literals and nothing else, and
+never fails the install. `src/utils/waVersion.js` still fetches the live
+version on every connect.
 
 Known upstream gaps this project works around, all in
 `lib/Utils/messages.js` and `lib/Socket/messages-send.js`:

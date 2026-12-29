@@ -47,6 +47,20 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- Updated Baileys' transitive `ws` dependency from 8.21.3 to 8.23.4 to address
+  [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr).
+  The dependency refresh keeps `sharp` at 0.35.6 and `multer` at 2.5.0.
+- WhatsApp closed every new connection with `405` because the socket announced
+  the WhatsApp Web version bundled in Baileys rc14, which WhatsApp has retired.
+  Each connect now reads the current version from `web.whatsapp.com/sw.js`
+  (`src/utils/waVersion.js`), caches it for one hour, and falls back to the
+  last fetched version, then the bundled one. `npm install` also writes the
+  current version into Baileys' bundled default through the `postinstall`
+  script `scripts/patch-baileys-version.mjs`.
+- `npm audit` reported 8 advisories (1 critical, 3 high). `sharp` moves from
+  0.35.4 to 0.35.6 (libheif, librsvg), and body-parser, fast-copy, morgan,
+  multer, music-metadata, proxy-addr and qs take their patched releases.
+  `npm audit` now reports none.
 - Node builtins are now imported with the `node:` prefix throughout, matching
   what the newer files already did.
 - `SEND_INTERVAL_MS`, `MAX_PENDING_SENDS`, and `LOG_LEVEL` silently fell back to
